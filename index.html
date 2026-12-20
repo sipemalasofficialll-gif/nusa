@@ -61,7 +61,7 @@ body.menu .hud,body.menu .btn,body.menu #ring,body.menu #zone,body.menu #toast{d
 #cmb{top:calc(env(safe-area-inset-top,0px) + 168px);right:calc(env(safe-area-inset-right,0px) + 10px);border:0;color:var(--t);font:600 13px ui-rounded,system-ui,sans-serif;cursor:pointer}
 #hnd{width:64px;height:64px;right:calc(env(safe-area-inset-right,0px) + 160px);bottom:calc(env(safe-area-inset-bottom,0px) + 170px);font-size:28px}
 @media (max-height:480px){#hnd{bottom:128px!important;right:300px!important}}
-html.rot body{position:fixed;left:0;top:0;width:100vh;height:100vw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg);overflow:hidden}
+html.rot body{position:fixed;left:0;top:0;width:var(--ih,100vh);height:var(--iw,100vw);transform-origin:0 0;transform:translateX(var(--iw,100vw)) rotate(90deg);overflow:hidden}#skn{max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch}html.land #skn{padding:8px 14px 10px;gap:6px}html.land #skn h3{font-size:20px}html.land .sw{width:32px;height:32px}
 html.land #atk{bottom:28px!important;right:40px!important;width:84px;height:84px}html.land #jmp{bottom:40px!important;right:140px!important}html.land #crh{bottom:128px!important;right:40px!important}html.land #prn{bottom:128px!important;right:106px!important}html.land #trd{bottom:128px!important;right:176px!important}html.land #hnd{bottom:128px!important;right:300px!important}html.land #hz{bottom:56px}
 #intro>p{display:none}#intro>p.k{display:block}
 #intro{background:var(--lbg,linear-gradient(#0f2a22ee,#1d3a2cf2)) center/cover}
@@ -154,7 +154,7 @@ html.land #sec{right:214px!important;bottom:40px!important}html.land #tkb{right:
 @keyframes spl{to{opacity:1;transform:none}}
 #spl .cl{font:600 clamp(12px,2.4vw,16px) system-ui,sans-serif;color:#e8b04a;letter-spacing:.14em;opacity:0;animation:spl .6s ease 2.1s forwards}
 @keyframes splo{to{opacity:0;visibility:hidden}}
-</style></head><body class="menu"><div id="spl"><div class="tt"><span style="animation-delay:0.25s">N</span><span style="animation-delay:0.38s">U</span><span style="animation-delay:0.51s">S</span><span style="animation-delay:0.64s">A</span><span class="sp"></span><span style="animation-delay:0.90s">A</span><span style="animation-delay:1.03s">D</span><span style="animation-delay:1.16s">V</span><span style="animation-delay:1.29s">E</span><span style="animation-delay:1.42s">N</span><span style="animation-delay:1.55s">T</span><span style="animation-delay:1.68s">U</span><span style="animation-delay:1.81s">R</span><span style="animation-delay:1.94s">E</span></div><div class="cl">✦ DIBUAT DENGAN CLAUDE</div></div>
+html.land #intro,html.land .ov{padding:8px 16px;gap:6px;justify-content:safe center;overflow-y:auto}html.land #intro h1{font-size:30px}html.land #intro>p.k{font-size:12px!important}html.land #intro .mb,html.land #go{padding:9px;font-size:15px;width:min(240px,60vw)}html.land .ov h2{font-size:22px}html.land #bag,html.land #shop,html.land #wl,html.land #set{justify-content:flex-start}html.land #intro a{font-size:12px;word-break:break-all}html.land #skn{top:0;background:none;border-radius:0;padding:0;overflow:visible;max-height:none;pointer-events:none}html.land #skn>*{pointer-events:auto}html.land #skn h3{display:none}html.land #skc{display:block}html.land #skc .row b{font-size:11px;opacity:.85}html.land #skc .row:nth-child(1){position:absolute;top:8px;left:50%;transform:translateX(-50%);flex-wrap:nowrap;gap:6px;max-width:94%;overflow-x:auto;padding:6px 10px;border-radius:14px;background:rgba(16,24,18,.72)}html.land #skc .row:nth-child(1) .chip{padding:6px 12px;font-size:14px;white-space:nowrap}html.land #skc .row:nth-child(2){position:absolute;left:8px;top:62px;bottom:8px;flex-direction:column;flex-wrap:wrap;align-content:flex-start;justify-content:flex-start;gap:6px;padding:8px;border-radius:14px;background:rgba(16,24,18,.72)}html.land #skb2{position:absolute;right:12px;bottom:10px;width:auto;padding:10px 28px}body:has(#skn[style*="flex"]) #hz{display:none!important}</style></head><body class="menu"><div id="spl"><div class="tt"><span style="animation-delay:0.25s">N</span><span style="animation-delay:0.38s">U</span><span style="animation-delay:0.51s">S</span><span style="animation-delay:0.64s">A</span><span class="sp"></span><span style="animation-delay:0.90s">A</span><span style="animation-delay:1.03s">D</span><span style="animation-delay:1.16s">V</span><span style="animation-delay:1.29s">E</span><span style="animation-delay:1.42s">N</span><span style="animation-delay:1.55s">T</span><span style="animation-delay:1.68s">U</span><span style="animation-delay:1.81s">R</span><span style="animation-delay:1.94s">E</span></div><div class="cl">✦ DIBUAT DENGAN CLAUDE</div></div>
 <div class="hud" id="st"><div id="zn">Desa</div><div class='rw'>❤️<div id="bar"><div id="hp"></div></div></div><div class='rw'>⚡<div id="bar2"><div id="stm"></div></div></div><div id="mny">🪙 150</div></div>
 <canvas class='hud' id='map' width='160' height='160'></canvas>
 <div id="toast"></div><div id="hit"></div>
@@ -257,7 +257,7 @@ const rd=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performan
 rd.setPixelRatio(Math.min(devicePixelRatio,1.75));rd.shadowMap.enabled=true;rd.shadowMap.type=THREE.PCFSoftShadowMap;
 rd.toneMapping=THREE.ACESFilmicToneMapping;rd.toneMappingExposure=1.15;
 document.body.prepend(rd.domElement);const cv=rd.domElement;
-function rs(){if(ROT&&innerWidth>innerHeight){ROT=0;document.documentElement.classList.remove('rot')}if(!ROT&&innerWidth<innerHeight){ROT=1;document.documentElement.classList.add('rot')}rd.setSize(VW(),VH());cam.aspect=VW()/VH();cam.fov=cam.aspect>1.2?75:62;cam.updateProjectionMatrix();document.documentElement.classList.toggle('land',VH()<=480);applyCtl();if(jid===null)homeRing()}
+function rs(){const de=document.documentElement;de.style.setProperty('--iw',innerWidth+'px');de.style.setProperty('--ih',innerHeight+'px');if(ROT&&innerWidth>innerHeight){ROT=0;document.documentElement.classList.remove('rot')}if(!ROT&&innerWidth<innerHeight){ROT=1;document.documentElement.classList.add('rot')}rd.setSize(VW(),VH());cam.aspect=VW()/VH();cam.fov=cam.aspect>1.2?75:62;cam.updateProjectionMatrix();document.documentElement.classList.toggle('land',VH()<=480);applyCtl();if(jid===null)homeRing()}
 scene.fog=new THREE.Fog(0x87b9e8,40,205);
 const hemi=new THREE.HemisphereLight(0xbfd8ff,0x4a4430,.8),sunL=new THREE.DirectionalLight(0xfff0d8,1.2);
 sunL.castShadow=true;sunL.shadow.mapSize.set(1024,1024);
@@ -572,7 +572,7 @@ const ab=$('atk');ab.addEventListener('pointerdown',e=>{held=1;attack()});['poin
 $('jmp').addEventListener('pointerdown',()=>jreq=1);
 addEventListener('keydown',e=>{K[e.code]=1;if(e.code==='Space'){jreq=1;e.preventDefault()}if(e.code==='KeyF')attack();if(e.code==='KeyE')eat()});
 addEventListener('keyup',e=>K[e.code]=0);
-addEventListener('resize',rs);addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('resize',rs);addEventListener('orientationchange',()=>{setTimeout(rs,200);setTimeout(rs,700)});addEventListener('pointerdown',()=>{if(!document.fullscreenElement)goLand()},{once:true,capture:true});addEventListener('contextmenu',e=>e.preventDefault());
 const QS={low:{n:'Low',pr:1,sm:0,R:2,fog:140,rf:0,wr:.9,wm:0,d:'Tanpa bayangan, jarak pandang dekat, air datar. Paling ringan untuk HP lawas.'},
  medium:{n:'Medium',pr:1.25,sm:512,R:3,fog:190,rf:0,wr:.35,wm:.1,d:'Bayangan ringan. Air hanya sedikit mengkilap, pantulannya belum bagus.'},
  high:{n:'High',pr:1.5,sm:1024,R:3,fog:205,rf:0,wr:.1,wm:.35,d:'Bayangan lebih tajam dan kilau matahari di air.'},
@@ -624,7 +624,7 @@ let last=performance.now(),fr=0;
 function frame(now){
  requestAnimationFrame(frame);
  const dt=Math.min(.05,(now-last)/1000||.016);last=now;fr++;DT=dt;
- if(!started&&!loading){if(scr==='skin'){ROOM.visible=true;pl.position.set(0,0,0);pl.rotation.y+=dt*.7;cam.position.set(0,1.2,5);cam.lookAt(0,-.1,0);scene.background=LB;scene.fog.color.copy(LB);hemi.intensity=1;sunL.intensity=1.3;sunL.position.set(3,6,5);sunL.target.position.set(0,1,0);rd.render(scene,cam)}return}
+ if(!started&&!loading){if(scr==='skin'){ROOM.visible=true;pl.position.set(0,0,0);pl.rotation.y+=dt*.7;cam.position.set(0,1.3,2.6);cam.lookAt(0,.95,0);scene.background=LB;scene.fog.color.copy(LB);hemi.intensity=1;sunL.intensity=1.3;sunL.position.set(3,6,5);sunL.target.position.set(0,1,0);rd.render(scene,cam)}return}
  if(paused){if(visUI2('bag'))pvRender(now);rd.render(scene,cam);return}
  if(loading){const p=Math.min(CH.size/((2*R+1)**2),(now-lt0)/2500);$('lf').style.width=p*100+'%';$('lt').textContent=p<.4?'Membangun daratan...':p<.8?'Menanam hutan...':'Memanggil hewan...';if(p>=1){loading=0;started=1;applyW();show('load',0);document.body.className=''}}
  // dunia
